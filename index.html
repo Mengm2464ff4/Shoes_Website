@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoes-E-Commerce</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="index.css">
+    <!-- ✅ Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ Tailwind Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#f97316",
+                        dark: "#1f2937",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- ===================== NAVBAR START ===================== -->
+    <header class="w-full text-white fixed bg-white shadow-md top-0 left-0 z-50 opacity-50 hover:opacity-100 transition-opacity duration-300">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a class="text-2xl font-bold text-primary cursor-pointer">ShoeStore</a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 text-gray-700 font-medium">
+                <!-- Home -->
+                <div class="relative group">
+                    <a class="relative cursor-pointer text-gray-700 hover:text-primary 
+                        after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
+                        after:bg-primary after:transition-all after:duration-300 group-hover:after:w-full">
+                        Home
+                    </a>
+                    <div
+                        class="absolute left-0 top-full mt-2 w-40 bg-white border rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-1 transition-all duration-300 invisible group-hover:visible">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-200 hover:text-amber-500">Featured</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-200 hover:text-amber-500">Sale</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-200 hover:text-amber-500">Collections</a>
+                    </div>
+                </div>
+
+                <!-- Shop -->
+                <div class="relative group">
+                    <a class="relative cursor-pointer text-gray-700 hover:text-primary 
+                        after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
+                        after:bg-primary after:transition-all after:duration-300 group-hover:after:w-full">
+                        Shop
+                    </a>
+                    <div
+                        class="absolute left-0 top-full mt-2 w-40 bg-white border rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-1 transition-all duration-300 invisible group-hover:visible">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-200 hover:text-orange-400">Men</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-200 hover:text-orange-400">Women</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-200 hover:text-orange-400">Kids</a>
+                    </div>
+                </div>
+
+                <!-- About -->
+                <div class="relative group">
+                    <a class="relative cursor-pointer text-gray-700 hover:text-primary 
+                        after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
+                        after:bg-primary after:transition-all after:duration-300 group-hover:after:w-full">
+                        About
+                    </a>
+                    <div
+                        class="absolute left-0 top-full mt-2 w-40 bg-white border rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-1 transition-all duration-300 invisible group-hover:visible">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 hover:text-orange-400">Our Story</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 hover:text-orange-400">Team</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 hover:text-orange-400">Careers</a>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="relative group">
+                    <a class="relative cursor-pointer text-gray-700 hover:text-primary 
+                        after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
+                        after:bg-primary after:transition-all after:duration-300 group-hover:after:w-full">
+                        Contact
+                    </a>
+                    <div
+                        class="absolute left-0 top-full mt-2 w-40 bg-white border rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-1 transition-all duration-300 invisible group-hover:visible">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 hover:text-orange-400">Email</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 hover:text-orange-400">Phone</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 hover:text-orange-400">Location</a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Right Icons -->
+            <div class="hidden md:flex items-center space-x-5">
+                <a href="#" class="text-gray-600 hover:text-primary"><i class="fas fa-user text-lg"></i></a>
+                <a href="#" class="text-gray-600 hover:text-primary"><i class="fas fa-shopping-cart text-lg"></i></a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-3xl text-gray-700">
+                <i id="menu-icon" class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden bg-white shadow-md border-t">
+            <nav class="flex flex-col px-6 py-4 space-y-2 text-gray-700 font-medium">
+                <!-- Home Dropdown -->
+                <div class="mobile-dropdown">
+                    <button
+                        class="flex justify-between items-center w-full py-2 hover:text-primary relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-[50px]">
+                        Home <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="hidden pl-4 space-y-2 transition-all duration-300">
+                        <a href="#" class="block hover:text-primary">Featured</a>
+                        <a href="#" class="block hover:text-primary">Sale</a>
+                        <a href="#" class="block hover:text-primary">Collections</a>
+                    </div>
+                </div>
+
+                <!-- Shop Dropdown -->
+                <div class="mobile-dropdown">
+                    <button
+                        class="flex justify-between items-center w-full py-2 hover:text-primary relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-[50px]">
+                        Shop <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="hidden pl-4 space-y-2 transition-all duration-300">
+                        <a href="#" class="block hover:text-primary">Men</a>
+                        <a href="#" class="block hover:text-primary">Women</a>
+                        <a href="#" class="block hover:text-primary">Kids</a>
+                    </div>
+                </div>
+
+                <!-- About Dropdown -->
+                <div class="mobile-dropdown">
+                    <button
+                        class="flex justify-between items-center w-full py-2 hover:text-primary relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-[55px]">
+                        About <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="hidden pl-4 space-y-2 transition-all duration-300">
+                        <a href="#" class="block hover:text-primary">Our Story</a>
+                        <a href="#" class="block hover:text-primary">Team</a>
+                        <a href="#" class="block hover:text-primary">Careers</a>
+                    </div>
+                </div>
+
+                <!-- Contact Dropdown -->
+                <div class="mobile-dropdown">
+                    <button
+                        class="flex justify-between items-center w-full py-2 hover:text-primary relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-[60px]">
+                        Contact <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="hidden pl-4 space-y-2 transition-all duration-300">
+                        <a href="#" class="block hover:text-primary">Email</a>
+                        <a href="#" class="block hover:text-primary">Phone</a>
+                        <a href="#" class="block hover:text-primary">Location</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- ===================== NAVBAR END ===================== -->
+
+    <!-- Dummy Content -->
+<section class="relative pt-24" style="background: linear-gradient(90deg, #a0c4ff 0%, #ffffff 50%, #ffe5d9 100%);">
+    <div class="container mx-auto px-6 sm:px-10 lg:px-20 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+        <!-- Left Content -->
+        <div class="space-y-6 animate-fadeIn text-center lg:text-left">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-snug">
+                Elevate Your <span class="text-blue-600">Style</span> with ShoeStore
+            </h1>
+            <p class="text-base sm:text-lg lg:text-lg text-gray-800">
+                Explore the latest footwear trends — from sneakers to elegant shoes — designed for comfort and style.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
+                <a href="#shop"
+                    class="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg hover:bg-blue-700 hover:shadow-xl transition">
+                    🛒 Shop Now
+                </a>
+                <a href="#collection"
+                    class="px-6 py-3 rounded-xl border-2 border-gray-300 text-gray-700 font-semibold hover:border-blue-600 hover:text-blue-600 transition">
+                    👟 View Collection
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Image -->
+        <div class="relative flex justify-center lg:justify-start mt-8 lg:mt-0">
+            <!-- Decorative Circle -->
+            <div
+                class="absolute -top-8 -right-8 w-32 sm:w-40 h-32 sm:h-40 bg-blue-300 rounded-full blur-3xl opacity-60 -z-10">
+            </div>
+            <!-- Shoe Image -->
+            <img src="images/Bg-Shoes.png" alt="Shoes"
+                class="w-full max-w-xs sm:max-w-sm lg:max-w-md rounded-xl transform hover:scale-105 transition-transform duration-500">
+        </div>
+    </div>
+</section>
+
+<!-- About catagaries -->
+<!-- Navbar with Cart Icon -->
+<section class="flex justify-between items-center px-8 py-4 bg-white shadow-md">
+    <h1 class="text-2xl font-bold">Shoe Store</h1>
+    <div class="relative">
+        <button onclick="toggleCart()" class="relative">
+            <i class="bx bx-cart text-3xl text-gray-700"></i>
+            <span id="cart-count"
+                class="absolute -top-2 -right-2 bg-red-600 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                0
+            </span>
+        </button>
+    </div>
+</section>
+
+<!-- Your Collection Section (already given) -->
+<section id="collection" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
+        <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Explore Our Shoe Categories</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Sneakers Card -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Athletic Shoes.jpg" alt="Sneakers" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Sneakers</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Trendy and comfortable sneakers for everyday wear.</p>
+                    <span class="mb-2 font-bold space-x-3 ">59.99$</span>
+                    
+                    <button onclick="addToCart('Sneakers', 59.99, 'images/Athletic Shoes.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Formal Shoes Card -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Formal Shoes.jpg" alt="Formal Shoes" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Formal Shoes</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Elegant shoes perfect for business and formal
+                        occasions.</p>
+                    <button onclick="addToCart('Formal Shoes', 89.99, 'images/Formal Shoes.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Sneakers Card -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Boots.jpg" alt="Sneakers" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Boots</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Durable boots for outdoor adventures.
+                    </p>
+                    <button onclick="addToCart('Boots', 69.99, 'images/Athletic Shoes.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Women’s Heels -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Heels.jpg" alt="Women’s Heels" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Women’s Heels</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Stylish heels for parties and events.</p>
+                    <span></span>
+                    <button onclick="addToCart('Women’s Heels', 79.99, 'images/Heels.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Flats -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Flats.jpg" alt="Flats" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Flats</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Comfortable flats for daily wear.</p>
+                    <button onclick="addToCart('Flats', 39.99, 'images/flats.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Sports Shoes -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Sports Shoes.jpg" alt="Sports Shoes" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Sports Shoes</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Perfect for running and training.</p>
+                    <button onclick="addToCart('Sports Shoes', 69.99, 'images/sports-shoes.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+                <!-- 7. Loafers -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="overflow-hidden rounded-t-xl">
+                        <img src="images/loafers.jpg" alt="Loafers" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Loafers</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow">Classic loafers for everyday elegance.</p>
+                        <button onclick="addToCart('Loafers', 59.99, 'images/loafers.jpg')"
+                            class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            <!-- 8. Moccasins -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/moccasins.jpg" alt="Moccasins" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Moccasins</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Comfortable moccasins for casual outings.</p>
+                    <button onclick="addToCart('Moccasins', 49.99, 'images/moccasins.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 9. Oxfords -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/oxfords.jpg" alt="Oxfords" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Oxfords</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Formal Oxfords for business & events.</p>
+                    <button onclick="addToCart('Oxfords', 89.99, 'images/oxfords.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 10. Running -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Running Shoes.jpg" alt="Running" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Running</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Lightweight running shoes for performance.</p>
+                    <button onclick="addToCart('Running', 69.99, 'images/Running Shoes.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 11. Slip-Ons -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/slip-ons.jpg" alt="Slip-Ons" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Slip-Ons</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Easy to wear slip-ons for casual style.</p>
+                    <button onclick="addToCart('Slip-Ons', 39.99, 'images/slip-ons.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 12. Wedges -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/wedges.jpg" alt="Wedges" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Wedges</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Stylish wedges for women’s casual or party look.</p>
+                    <button onclick="addToCart('Wedges', 69.99, 'images/wedges.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 13. Espadrilles & Clogs (combined) -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/espadrilles.jpg" alt="Espadrilles" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Espadrilles</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Comfortable espadrilles for summer and travel.</p>
+                    <button onclick="addToCart('Espadrilles', 49.99, 'images/espadrilles.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 14. Mules -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Mules.jpg" alt="Mules" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Mules</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Stylish backless shoes for casual or office wear.</p>
+                    <button onclick="addToCart('Mules', 59.99, 'images/mules.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 15. Mary Janes -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Mary Janes.jpg" alt="Mary Janes" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Mary Janes</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Classic feminine shoes with strap, perfect for formal and
+                        casual.</p>
+                    <button onclick="addToCart('Mary Janes', 49.99, 'images/Mary janes.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- 16. Ankle Boots -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Ankle Boots.jpg" alt="Ankle Boots" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Ankle Boots</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Trendy short boots perfect for fall and winter outfits.</p>
+                    <button onclick="addToCart('Ankle Boots', 79.99, 'images/Ankle Boots.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div id="cart-sidebar"
+    class="fixed top-0 right-0 w-80 h-full bg-white shadow-xl transform translate-x-full transition-transform duration-300 z-50">
+    <div class="flex justify-between items-center px-4 py-4 border-b">
+        <h2 class="text-xl font-bold">Your Cart</h2>
+        <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">&times;</button>
+    </div>
+    <div id="cart-items" class="p-4 space-y-4 overflow-y-auto h-[70%]"></div>
+    <div class="p-4 border-t">
+        <p class="flex justify-between text-lg font-semibold">
+            <span>Total:</span>
+            <span id="cart-total">$0.00</span>
+        </p>
+        <button onclick="checkout()"
+            class="w-full mt-4 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">
+            Checkout
+        </button>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkout-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white w-full max-w-lg rounded-xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold mb-4">Order Summary</h2>
+        <div id="checkout-items" class="space-y-3 max-h-60 overflow-y-auto"></div>
+        <p class="flex justify-between text-lg font-semibold border-t pt-4 mt-4">
+            <span>Total:</span>
+            <span id="checkout-total">$0.00</span>
+        </p>
+        <div class="flex justify-end space-x-4 mt-6">
+            <button onclick="closeCheckout()" class="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400">Cancel</button>
+            <button onclick="confirmOrder()"
+                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- WOMEN’S SHOES -->
+<section id="womens-shoes" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-2">Women’s Shoes</h2>
+            <p class="text-gray-600 text-lg">Trendy and comfortable footwear designed for women.</p>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Example Product -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Heels.jpg" alt="Heels" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Heels</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Elegant heels, perfect for parties or events.</p>
+                    <button onclick="addToCart('Heels', 69.99, 'images/Heels.jpg')"
+                        class="bg-pink-600 text-white py-2 rounded-lg font-medium hover:bg-pink-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Product 2: Flats -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Flats.jpg" alt="Flats" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Flats</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Comfortable flats for casual and office wear.</p>
+                    <button onclick="addToCart('Flats', 49.99, 'images/Flats.jpg')"
+                        class="bg-pink-600 text-white py-2 rounded-lg font-medium hover:bg-pink-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Product 3: Sneakers -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Sneakers.jpg" alt="Sneakers" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Sneakers</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Trendy sneakers for a sporty and stylish look.</p>
+                    <button onclick="addToCart('Sneakers', 59.99, 'images/Sneakers.jpg')"
+                        class="bg-pink-600 text-white py-2 rounded-lg font-medium hover:bg-pink-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Product 4: Sandals -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Sandals.jpg" alt="Sandals" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Sandals</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Light and breezy sandals, perfect for summer days.</p>
+                    <button onclick="addToCart('Sandals', 39.99, 'images/Sandals.jpg')"
+                        class="bg-pink-600 text-white py-2 rounded-lg font-medium hover:bg-pink-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MEN’S SHOES -->
+<section id="mens-shoes" class="py-20 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-2">Men’s Shoes</h2>
+            <p class="text-gray-600 text-lg">Explore our stylish and comfortable shoes designed for men.</p>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Example Product -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Mens-Sneakers.jpg" alt="Sneakers" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Sneakers</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Casual sneakers for everyday comfort.</p>
+                    <button onclick="addToCart('Sneakers', 59.99, 'images/Mens-Sneakers.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Product 2: Loafers -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Mens-Loafers.jpg" alt="Loafers" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Loafers</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Stylish loafers suitable for both office and casual wear.</p>
+                    <button onclick="addToCart('Loafers', 79.99, 'images/Mens-Loafers.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Product 3: Boots -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Mens-Boots.jpg" alt="Boots" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Boots</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Durable boots designed for style and comfort.</p>
+                    <button onclick="addToCart('Boots', 99.99, 'images/Mens-Boots.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+            <!-- Product 4: Formal Shoes -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <div class="overflow-hidden rounded-t-xl">
+                    <img src="images/Mens-Formal-Shoes.jpg" alt="Formal Shoes" class="w-full h-48 object-cover">
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Formal Shoes</h3>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Classic formal shoes for business and special occasions.</p>
+                    <button onclick="addToCart('Formal Shoes', 89.99, 'images/Mens-Formal-Shoes.jpg')"
+                        class="bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Add to Cart
+                    </button>
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar"
+    class="fixed top-0 right-0 w-80 h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+    <div class="p-4 border-b flex justify-between items-center">
+        <h2 class="text-lg font-semibold">Your Cart</h2>
+        <button onclick="toggleCart()" class="text-gray-600 hover:text-red-600">✖</button>
+    </div>
+
+    <div id="cartItems" class="flex-grow overflow-y-auto p-4 space-y-4">
+        <p class="text-gray-500">Your cart is empty</p>
+    </div>
+
+    <div class="p-4 border-t">
+        <div class="flex justify-between font-semibold text-lg mb-4">
+            <span>Total:</span>
+            <span id="cartTotal">$0.00</span>
+        </div>
+        <button onclick="goToCheckout()"
+            class="w-full bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700 transition-colors">
+            Checkout
+        </button>
+    </div>
+</div>
+
+<!-- FLOATING CART BUTTON -->
+<button onclick="toggleCart()"
+    class="fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-blue-700">
+    🛒 <span id="cartCount" class="ml-1">(0)</span>
+</button>
+
+<!-- CHECKOUT PAGE -->
+<div id="checkoutPage" class="fixed inset-0 bg-white z-50 hidden p-8 overflow-y-auto">
+    <h2 class="text-3xl font-bold mb-6">Checkout</h2>
+    <form id="checkoutForm" class="space-y-4 max-w-lg">
+        <input type="text" placeholder="Full Name" name="name" required class="w-full border p-3 rounded">
+        <input type="email" placeholder="Email Address" name="email" required class="w-full border p-3 rounded">
+        <input type="text" placeholder="Shipping Address" name="address" required class="w-full border p-3 rounded">
+        <input type="text" placeholder="City" name="city" required class="w-full border p-3 rounded">
+        <input type="text" placeholder="ZIP Code" name="zip" required class="w-full border p-3 rounded">
+        <button type="submit"
+            class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700">Place Order</button>
+    </form>
+    <button onclick="closeCheckout()" class="mt-6 text-red-600 hover:underline">Cancel</button>
+</div>
+
+<!-- ORDER SUCCESS PAGE -->
+<div id="orderSuccessPage" class="fixed inset-0 bg-white z-50 flex hidden  flex-col items-center justify-center p-8">
+    <div class="text-center">
+        <div
+            class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">
+            ✅
+        </div>
+        <h2 class="text-3xl font-bold mb-4">Order Placed Successfully!</h2>
+        <p class="text-gray-600 mb-6">Thank you for shopping with us. You’ll receive a confirmation email soon.</p>
+        <button onclick="backToShop()"
+            class="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+            Continue Shopping
+        </button>
+    </div>
+</div>
+
+<!-- Footer Section -->
+<footer class="bg-gray-900 text-gray-300">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+
+        <!-- Brand / About -->
+        <div>
+            <h2 class="text-2xl font-bold text-white mb-4">Shoes<span class="text-blue-400">Store</span></h2>
+            <p class="text-sm leading-relaxed">
+                Step into comfort and style with our latest collections of shoes for men, women, and kids.
+            </p>
+            <div class="flex space-x-4 mt-4">
+                <a href="#" class="hover:text-blue-400"><i class='bx bxl-facebook text-2xl'></i></a>
+                <a href="#" class="hover:text-blue-400"><i class='bx bxl-instagram text-2xl'></i></a>
+                <a href="#" class="hover:text-blue-400"><i class='bx bxl-twitter text-2xl'></i></a>
+                <a href="#" class="hover:text-blue-400"><i class='bx bxl-youtube text-2xl'></i></a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+                <li><a href="#" class="hover:text-blue-400">Home</a></li>
+                <li><a href="#" class="hover:text-blue-400">Men's Shoes</a></li>
+                <li><a href="#" class="hover:text-blue-400">Women's Shoes</a></li>
+                <li><a href="#" class="hover:text-blue-400">Kids' Shoes</a></li>
+                <li><a href="#" class="hover:text-blue-400">Sale</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Customer Service</h3>
+            <ul class="space-y-2">
+                <li><a href="#" class="hover:text-blue-400">Contact Us</a></li>
+                <li><a href="#" class="hover:text-blue-400">FAQs</a></li>
+                <li><a href="#" class="hover:text-blue-400">Shipping & Returns</a></li>
+                <li><a href="#" class="hover:text-blue-400">Privacy Policy</a></li>
+                <li><a href="#" class="hover:text-blue-400">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Subscribe</h3>
+            <p class="text-sm mb-4">Get the latest updates and offers.</p>
+            <form class="flex">
+                <input type="email" placeholder="Enter your email"
+                    class="w-full px-3 py-2 rounded-l-md text-gray-900 focus:outline-none">
+                <button class="bg-blue-500 px-4 py-2 rounded-r-md text-white hover:bg-blue-600">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-gray-700 text-center py-4 text-sm">
+        © 2025 ShoesStore. All rights reserved.
+    </div>
+</footer>
+
+<!-- JavaScript for Mobile Menu & Dropdown -->
+<script src="script.js"></script>
+</body>
+</html>
